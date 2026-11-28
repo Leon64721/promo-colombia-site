@@ -88,6 +88,7 @@ if (offerHost) {
 const liveStatus = document.querySelector('#travel-live-status');
 const liveButton = document.querySelector('#travel-live-search');
 let travelApiBaseUrl = '';
+let travelApiReady = false;
 
 function allowedApiBase(value) {
   if (typeof value !== 'string' || !value.trim()) return '';
@@ -103,15 +104,27 @@ fetch('travel-api-config.json', { cache: 'no-store' })
   .then(response => { if (!response.ok) throw new Error('No se pudo leer la configuración.'); return response.json(); })
   .then(async config => {
     travelApiBaseUrl = allowedApiBase(config.apiBaseUrl);
-    if (!travelApiBaseUrl) return;
+    if (!travelApiBaseUrl) {
+      if (liveStatus) liveStatus.textContent = 'La API de tarifas aún no está conectada.';
+      if (liveButton) liveButton.disabled = true;
+      return;
+    }
     const health = await fetch(`${travelApiBaseUrl}/health`, { cache: 'no-store' });
     const state = await health.json();
-    if (!health.ok || !state.configured) throw new Error('El servicio no tiene una fuente configurada.');
+    if (!health.ok) throw new Error('La API de tarifas no respondió correctamente.');
+    if (!state.configured) {
+      if (liveStatus) liveStatus.textContent = 'API desplegada; falta configurar SERPAPI_API_KEY como secreto en Render para consultar tarifas.';
+      if (liveButton) liveButton.disabled = true;
+      return;
+    }
+    travelApiReady = true;
+    if (liveButton) liveButton.disabled = false;
     liveStatus.textContent = 'Backend conectado. Puedes consultar tarifas para los criterios seleccionados.';
   })
   .catch(() => {
-    travelApiBaseUrl = '';
-    if (liveStatus) liveStatus.textContent = 'Backend no disponible o sin clave de proveedor; la ficha piloto sigue visible.';
+    travelApiReady = false;
+    if (liveButton) liveButton.disabled = true;
+    if (liveStatus) liveStatus.textContent = 'No se pudo verificar la API de tarifas; la ficha piloto sigue visible.';
   });
 
 function safeLink(parent, label, value) {
@@ -174,8 +187,10 @@ function formatMoney(amount, currency) {
 
 if (liveButton) {
   liveButton.addEventListener('click', async () => {
-    if (!travelApiBaseUrl) {
-      liveStatus.textContent = 'Falta desplegar el backend, configurar su URL pública y guardar la clave de proveedor en el servidor.';
+    if (!travelApiBaseUrl || !travelApiReady) {
+      liveStatus.textContent = travelApiBaseUrl
+        ? 'La API está desplegada; falta configurar SERPAPI_API_KEY como secreto en Render.'
+        : 'La API de tarifas aún no está conectada.';
       return;
     }
     const flightData = new FormData(document.querySelector('#flight-search-form'));

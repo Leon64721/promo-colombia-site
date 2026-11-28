@@ -76,7 +76,7 @@
       <div class="promotions-panel" aria-labelledby="promotions-title">
         <div class="promotions-heading"><div><p class="eyebrow">Resultados de viaje</p><h3 id="promotions-title">Viaje piloto · Bogotá a Cartagena</h3></div><span class="results-count" id="travel-feed-status">Cargando tarifas observadas…</span></div>
         <div id="travel-offer" class="travel-offer" aria-live="polite"><p class="travel-search-status">Cargando la ficha piloto y sus fuentes…</p></div>
-        <div class="live-search-row"><button class="button button-dark" id="travel-live-search" type="button">Buscar tarifas actuales</button><p id="travel-live-status" class="travel-search-status" role="status" aria-live="polite">La búsqueda automática se habilitará al desplegar el backend y configurar su URL.</p></div>
+        <div class="live-search-row"><button class="button button-dark" id="travel-live-search" type="button" disabled>Buscar tarifas actuales</button><p id="travel-live-status" class="travel-search-status" role="status" aria-live="polite">Conectando con la API de tarifas…</p></div>
         <div class="promotion-fields" aria-label="Datos que se mostrarán en cada promoción"><span>Precio total y moneda</span><span>Comparación con historial</span><span>Condiciones de tarifa</span><span>Fuente y hora de consulta</span></div>
       </div>
       <div class="travel-selection">
@@ -84,15 +84,15 @@
         <div class="selection-grid"><article><span>01</span><h3>Compara el costo total</h3><p>Vuelo con equipaje, escalas y cargos; hotel con impuestos, noches y ocupación.</p></article><article><span>02</span><h3>Revisa el historial comparable</h3><p>La misma ruta y fechas cercanas, o la misma propiedad, estancia y condiciones de reserva.</p></article><article><span>03</span><h3>Verifica antes de reservar</h3><p>Cada oferta llevará su fuente y fecha de consulta. El vendedor confirma el precio y la disponibilidad final.</p></article></div>
       </div>
       <div class="travel-connector" id="fuente-viajes">
-        <div class="connector-heading"><div><p class="eyebrow">Punto de conexión</p><h3>Ficha piloto conectada; búsqueda automática pendiente</h3></div><span class="connector-badge">Feed estático</span></div>
-        <p>La ficha se carga desde <code>travel-pilot.json</code> y muestra observaciones con sus fuentes. GitHub Pages no ejecuta un backend: la consulta automática y el historial requieren un servicio aparte.</p>
+        <div class="connector-heading"><div><p class="eyebrow">Punto de conexión</p><h3>Ficha piloto y API conectadas; tarifas vivas pendientes</h3></div><span class="connector-badge">API en Render</span></div>
+        <p>La ficha se carga desde <code>travel-pilot.json</code> y muestra observaciones con sus fuentes. La consulta usa una API en Render; el histórico propio todavía no está implementado.</p>
         <div class="connector-flow" aria-label="Flujo previsto de los datos de viajes">
           <div><span>01</span><strong>Esta página</strong><small>solicita vuelos u hoteles</small></div><b aria-hidden="true">→</b>
           <div><span>02</span><strong>Proveedor externo</strong><small>consulta manual para validar la tarifa</small></div><b aria-hidden="true">→</b>
           <div><span>03</span><strong>Feed del piloto</strong><small><code>travel-pilot.json</code></small></div><b aria-hidden="true">→</b>
-          <div><span>04</span><strong>Backend pendiente</strong><small>API e historial automáticos</small></div>
+          <div><span>04</span><strong>API en Render</strong><small>Consulta tarifas; histórico propio pendiente</small></div>
         </div>
-        <div class="connector-note"><strong>Alcance del piloto:</strong> las fuentes no ofrecen a esta página un API integrado con credenciales de producción. El precio aéreo está publicado por persona; el total estima dos pasajeros multiplicándolo por dos. La referencia de hotel es para dos adultos y dos noches. Confirma ambos cargos y disponibilidad con cada vendedor; el total no incluye equipaje opcional, transporte ni gastos personales.</div>
+        <div class="connector-note"><strong>Alcance del piloto:</strong> la API consulta Google Flights y Google Hotels mediante SerpApi cuando esté configurada su clave. El precio aéreo está publicado por persona; el total estima dos pasajeros multiplicándolo por dos. La referencia de hotel es para dos adultos y dos noches. Confirma ambos cargos y disponibilidad con cada vendedor; el total no incluye equipaje opcional, transporte ni gastos personales.</div>
         <a class="connector-doc-link" href="integracion-viajes.html">Ver el mapa de integración <span aria-hidden="true">↗</span></a>
       </div>
     </section>
