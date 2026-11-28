@@ -13,7 +13,7 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Promo Colombia, inicio"><span class="brand-mark">P</span><span>promo<span class="brand-light">colombia</span></span></a>
-    <nav aria-label="Navegación principal"><a href="#calculadora">Calculadora</a><a href="#guias">Guías</a><a href="privacidad.html">Privacidad</a></nav>
+    <nav aria-label="Navegación principal"><a href="#viajes">Viajes</a><a href="#calculadora">Calculadora</a><a href="#guias">Guías</a><a href="privacidad.html">Privacidad</a></nav>
   </header>
   <main id="contenido">
     <section class="hero wrap">
@@ -33,6 +33,66 @@
     </section>
 
     <section class="notice wrap" aria-label="Estado del servicio"><span class="notice-icon">i</span><p><strong>Esta es una guía pública en piloto.</strong> Todavía no conectamos catálogos ni publicamos ofertas en vivo. La calculadora usa solo los datos que ingresas aquí, en tu navegador.</p></section>
+
+    <section class="travel-section wrap" id="viajes" aria-labelledby="travel-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Vuelos y hoteles</p><h2 id="travel-title">Compara antes de reservar.</h2></div>
+        <p>La sección ya está en la web. Las búsquedas y los historiales de tarifas se activarán al conectar una fuente real.</p>
+      </div>
+      <div class="travel-grid">
+        <article class="travel-card">
+          <div class="travel-card-top"><span class="travel-icon" aria-hidden="true">↗</span><span class="provider-status"><span></span>Fuente pendiente</span></div>
+          <p class="guide-index">VUELOS</p>
+          <h3>Rutas y fechas flexibles</h3>
+          <p>El módulo podrá comparar fechas de ida y regreso, mostrar cuándo se observó cada tarifa y guardar el historial de una ruta.</p>
+          <ul><li>Origen y destino</li><li>Fechas flexibles</li><li>Historial y alertas de precio</li></ul>
+          <form class="travel-search-form" id="flight-search-form" autocomplete="off">
+            <label>Origen<input name="origin" type="text" placeholder="Ciudad o aeropuerto" required></label>
+            <label>Destino<input name="destination" type="text" placeholder="Ciudad o aeropuerto" required></label>
+            <label>Salida<input name="departure" type="date" required></label>
+            <label>Regreso<input name="return" type="date"></label>
+            <button class="button button-dark travel-search-button" type="submit">Buscar vuelos <span aria-hidden="true">→</span></button>
+            <p class="travel-search-status" role="status" aria-live="polite">Búsqueda de muestra local; aún no consulta tarifas.</p>
+          </form>
+        </article>
+        <article class="travel-card">
+          <div class="travel-card-top"><span class="travel-icon" aria-hidden="true">⌂</span><span class="provider-status"><span></span>Fuente pendiente</span></div>
+          <p class="guide-index">HOTELES</p>
+          <h3>Estadías con costo total</h3>
+          <p>El módulo podrá comparar alojamiento para las mismas fechas, ocupación y condiciones, y registrar observaciones anteriores.</p>
+          <ul><li>Destino y fechas</li><li>Huéspedes y habitaciones</li><li>Precio observado e historial</li></ul>
+          <form class="travel-search-form" id="hotel-search-form" autocomplete="off">
+            <label>Destino<input name="destination" type="text" placeholder="Ciudad o zona" required></label>
+            <label>Huéspedes<select name="guests"><option value="1">1 huésped</option><option value="2">2 huéspedes</option><option value="3">3 huéspedes</option><option value="4">4 huéspedes</option></select></label>
+            <label>Entrada<input name="checkin" type="date" required></label>
+            <label>Salida<input name="checkout" type="date" required></label>
+            <button class="button button-dark travel-search-button" type="submit">Buscar hoteles <span aria-hidden="true">→</span></button>
+            <p class="travel-search-status" role="status" aria-live="polite">Búsqueda de muestra local; aún no consulta tarifas.</p>
+          </form>
+        </article>
+      </div>
+      <div class="promotions-panel" aria-labelledby="promotions-title">
+        <div class="promotions-heading"><div><p class="eyebrow">Resultados de viaje</p><h3 id="promotions-title">Promociones reales</h3></div><span class="results-count">0 ofertas · sin proveedor</span></div>
+        <div class="promotions-empty"><span class="empty-mark" aria-hidden="true">⌕</span><div><h4>Las ofertas aparecerán aquí al conectar la fuente</h4><p>Esta vista no contiene precios de muestra. Cada resultado deberá mostrar tarifa total, condiciones, cuándo se observó y enlace para verificarlo antes de reservar.</p></div></div>
+        <div class="promotion-fields" aria-label="Datos que se mostrarán en cada promoción"><span>Precio total y moneda</span><span>Comparación con historial</span><span>Condiciones de tarifa</span><span>Fuente y hora de consulta</span></div>
+      </div>
+      <div class="travel-selection">
+        <p class="eyebrow">Criterios para escoger</p>
+        <div class="selection-grid"><article><span>01</span><h3>Compara el costo total</h3><p>Vuelo con equipaje, escalas y cargos; hotel con impuestos, noches y ocupación.</p></article><article><span>02</span><h3>Revisa el historial comparable</h3><p>La misma ruta y fechas cercanas, o la misma propiedad, estancia y condiciones de reserva.</p></article><article><span>03</span><h3>Verifica antes de reservar</h3><p>Cada oferta llevará su fuente y fecha de consulta. El vendedor confirma el precio y la disponibilidad final.</p></article></div>
+      </div>
+      <div class="travel-connector" id="fuente-viajes">
+        <div class="connector-heading"><div><p class="eyebrow">Punto de conexión</p><h3>La fuente se conecta en el backend</h3></div><span class="connector-badge">Aún no conectado</span></div>
+        <p>GitHub Pages solo publica archivos estáticos. Para recibir tarifas, se necesita un servicio backend que use el proveedor, guarde las observaciones y entregue resultados a esta página.</p>
+        <div class="connector-flow" aria-label="Flujo previsto de los datos de viajes">
+          <div><span>01</span><strong>Esta página</strong><small>solicita vuelos u hoteles</small></div><b aria-hidden="true">→</b>
+          <div><span>02</span><strong><code>/api/viajes/buscar</code></strong><small>endpoint backend por crear</small></div><b aria-hidden="true">→</b>
+          <div><span>03</span><strong>Adaptador de fuente</strong><small>Flight Finder o proveedor elegido</small></div><b aria-hidden="true">→</b>
+          <div><span>04</span><strong>Historial propio</strong><small>precio, moneda y fecha observada</small></div>
+        </div>
+        <div class="connector-note"><strong>Importante:</strong> las claves de API irían en el servidor, nunca en <code>app.js</code>. El repositorio <a href="https://github.com/affromero/flight-finder" target="_blank" rel="noopener noreferrer">Flight Finder</a> es una aplicación independiente; todavía no alimenta esta web ni se ha elegido una fuente de datos.</div>
+        <a class="connector-doc-link" href="integracion-viajes.html">Ver el mapa de integración <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
     <section class="calculator-section wrap" id="calculadora">
       <div class="section-heading"><div><p class="eyebrow">Herramienta rápida</p><h2>¿El precio de hoy está por debajo de tu referencia?</h2></div><p>Usa el mismo producto, vendedor, estado y variante. El cálculo no consulta tiendas ni guarda los valores ingresados.</p></div>

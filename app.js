@@ -20,3 +20,13 @@ if (form) {
     result.textContent = `El precio actual está ${comparison}. Total estimado con los cargos ingresados: ${formattedTotal}. Cifra parcial si falta algún costo.`;
   });
 }
+
+for (const id of ['flight-search-form', 'hotel-search-form']) {
+  const searchForm = document.querySelector(`#${id}`);
+  if (!searchForm) continue;
+  searchForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const status = searchForm.querySelector('.travel-search-status');
+    status.textContent = 'El proveedor todavía no está conectado. Esta búsqueda no se envió ni se guardó.';
+  });
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mapa de integración para conectar una fuente autorizada de vuelos y hoteles a Promo Colombia.">
+  <title>Cómo conectar precios de viajes | Promo Colombia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">P</span><span>promo<span class="brand-light">colombia</span></span></a>
+    <nav aria-label="Navegación principal"><a href="index.html#viajes">Viajes</a><a href="index.html#calculadora">Calculadora</a><a href="index.html#guias">Guías</a></nav>
+  </header>
+  <main id="contenido" class="wrap article-main">
+    <p class="breadcrumbs"><a href="index.html">Inicio</a> / <a href="index.html#viajes">Viajes</a> / Conexión de datos</p>
+    <p class="eyebrow">Mapa técnico · todavía sin proveedor</p>
+    <h1>La web ya tiene el espacio; la fuente irá detrás de un backend.</h1>
+    <p class="article-lede">Hoy no hay resultados de vuelos u hoteles conectados. Este mapa muestra qué piezas faltan y dónde se conectaría un proveedor sin exponer sus credenciales.</p>
+    <article class="article-body">
+      <div class="article-callout"><strong>Estado:</strong> interfaz informativa únicamente. GitHub Pages sirve el HTML, CSS y JavaScript; no ejecuta la API ni almacena precios.</div>
+      <h2>Recorrido del dato</h2>
+      <ol>
+        <li><strong>Interfaz:</strong> <code>index.html#viajes</code> muestra las secciones de vuelos y hoteles. <code>app.js</code> será el cliente que solicite y presente resultados verificados.</li>
+        <li><strong>API backend por crear:</strong> la interfaz llamaría a una ruta propuesta como <code>GET /api/viajes/buscar</code>. Ese endpoint debe vivir en un servicio desplegado por separado.</li>
+        <li><strong>Adaptador por fuente:</strong> el backend consultaría una fuente permitida y normalizaría el resultado. Por ejemplo, el futuro archivo <code>travel-api/src/providers/&lt;proveedor&gt;.js</code> sería el punto para ese conector. Ese directorio aún no existe.</li>
+        <li><strong>Historial:</strong> la app guardaría observaciones con precio, moneda, fecha, fuente y condiciones comparables. La base de datos también está pendiente.</li>
+      </ol>
+      <h2>Qué guardar para que la comparación tenga sentido</h2>
+      <p>Para vuelos: aeropuertos, fechas, pasajeros, equipaje, escalas, moneda, condiciones y hora de consulta. Para hoteles: propiedad, fechas, huéspedes, habitaciones, tipo de tarifa, impuestos y hora de consulta. El histórico debe distinguir ofertas que tengan condiciones diferentes.</p>
+      <h2>Cómo encaja Flight Finder</h2>
+      <p><a href="https://github.com/affromero/flight-finder">Flight Finder</a> es una aplicación autoalojada aparte que sigue vuelos y hoteles. Tener su repositorio en el equipo no crea un enlace con esta web. Antes de reutilizarlo hay que comprobar su API, autenticación y posibilidades de despliegue; luego se podría conectar como servicio propio o adaptar su código al backend.</p>
+      <h2>Credenciales y publicación</h2>
+      <p>Las claves de una fuente se guardarían como secretos del backend. Nunca se deben poner en <code>index.html</code>, <code>styles.css</code> ni <code>app.js</code>. El endpoint del esquema aún no existe, no se ha elegido proveedor y esta página no presenta tarifas inventadas.</p>
+      <div class="article-cta"><h2>Siguiente paso técnico</h2><p>Elegir la fuente de vuelos y la de hoteles, confirmar permisos y precios, y desplegar un backend. Después conectaremos <code>app.js</code> a la ruta real y empezaremos a guardar observaciones.</p><a class="button button-dark" href="index.html#viajes">Volver a Viajes <span aria-hidden="true">↗</span></a></div>
+    </article>
+  </main>
+  <footer class="site-footer wrap"><a class="brand brand-footer" href="index.html"><span class="brand-mark">P</span><span>promo<span class="brand-light">colombia</span></span></a><p>Guías independientes para evaluar precios.</p><div class="footer-links"><a href="divulgacion.html">Divulgación</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a></div><small>Las tarifas y condiciones se verificarán con sus fuentes antes de mostrarse.</small></footer>
+</body>
+</html>
