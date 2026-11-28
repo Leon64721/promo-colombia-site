@@ -83,7 +83,7 @@ function normalize(payload) {
   const today = new Date(); today.setUTCHours(0, 0, 0, 0);
   const latest = new Date(today); latest.setUTCDate(latest.getUTCDate() + 365);
   if (departure < today || returnDate <= departure || departure > latest || returnDate > latest) throw new Error('El viaje debe estar dentro de los próximos 365 días y el regreso debe ser posterior a la ida.');
-  const windowDays = positiveInt(flight.windowDays, 0);
+  const windowDays = positiveInt(flight.windowDays, 3);
   if (windowDays > 3) throw new Error('La ventana de fechas flexibles admite como máximo ±3 días.');
   const adults = positiveInt(flight.adults, 0);
   const hotelAdults = positiveInt(hotel.adults, 0);

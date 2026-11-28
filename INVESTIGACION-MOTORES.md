@@ -22,7 +22,7 @@ No se encontró un motor o repositorio open-source completo y mantenido que haga
 
 ## Decisiones prácticas del piloto
 
-1. Búsqueda flexible implementada en `travel-api/server.mjs`: compara ±1 a ±3 días alrededor de las fechas indicadas (misma duración de viaje), toma el vuelo más barato y consulta el hotel en esas fechas. Cada fecha cuesta una búsqueda del proveedor: ±3 días = 7 vuelos + 1 hotel = 8 búsquedas.
+1. Búsqueda flexible implementada en `travel-api/server.mjs`: por defecto compara ±3 días alrededor de las fechas indicadas (misma duración de viaje), toma el vuelo más barato y consulta el hotel en esas fechas. Cada fecha cuesta una búsqueda del proveedor: ±3 días = 7 vuelos + 1 hotel = 8 búsquedas.
 2. Límites elevados: `DAILY_API_SEARCH_LIMIT=48` y `RATE_LIMIT_PER_MINUTE=8` (render.yaml y valores por defecto del backend). Con el plan gratuito de SerpApi (250 búsquedas/mes) esto equivale a unas 6 búsquedas flexibles al día; si hay más tráfico, conviene plan de pago o migrar a Amadeus.
 3. Listados de aeropuertos/ciudades en la web para evitar escribir códigos IATA.
 4. Próximo paso recomendado: solicitar Travelpayouts (afiliados, calendario de precios) y, si el volumen crece, evaluar Amadeus de pago.

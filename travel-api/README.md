@@ -37,7 +37,7 @@ Configura un chequeo de salud `GET /health`, HTTPS y una única instancia al ini
 }
 ```
 
-`windowDays` (0–3, opcional) activa la búsqueda flexible: consulta cada fecha de salida ±N días con la misma duración de viaje, muestra el vuelo más barato por fecha y consulta el hotel en la fecha elegida. Cada fecha adicional consume una búsqueda del proveedor; ver `../INVESTIGACION-MOTORES.md`.
+`windowDays` (0–3, opcional) controla la ventana flexible; por defecto es 3, así que toda búsqueda compara automáticamente las fechas ±3 días con la misma duración de viaje, muestra el vuelo más barato por fecha y consulta el hotel en la fecha elegida. Cada fecha adicional consume una búsqueda del proveedor (±3 días = 8 búsquedas); ver `../INVESTIGACION-MOTORES.md`.
 
 El resultado incluye la hora de consulta, ofertas, enlaces a las fuentes, moneda, errores parciales y `tripTotal` solamente cuando hay un precio de vuelo y un total de hotel con impuestos reportados en la misma moneda. La búsqueda no reserva ni garantiza disponibilidad.
 

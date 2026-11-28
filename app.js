@@ -221,7 +221,7 @@ if (liveButton) {
       const response = await fetch(`${travelApiBaseUrl}/api/viajes/buscar`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          flight: { origin: flightData.get('origin'), destination: flightData.get('destination'), departure: flightData.get('departure'), returnDate: flightData.get('return'), adults: flightAdults, windowDays: Number(flightData.get('window') || 0) },
+          flight: { origin: flightData.get('origin'), destination: flightData.get('destination'), departure: flightData.get('departure'), returnDate: flightData.get('return'), adults: flightAdults, windowDays: 3 },
           hotel: { destination: hotelData.get('destination'), checkIn: hotelData.get('checkin'), checkOut: hotelData.get('checkout'), adults: hotelAdults, rooms: Number(hotelData.get('rooms')) },
         }),
       });

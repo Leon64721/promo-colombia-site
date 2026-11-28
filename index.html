@@ -51,7 +51,6 @@
             <label>Destino<input name="destination" type="text" value="CTG" maxlength="3" required list="airport-list"></label>
             <label>Salida<input name="departure" type="date" value="2027-01-29" required></label>
             <label>Regreso<input name="return" type="date" value="2027-01-31" required></label>
-            <label>Fechas flexibles<select name="window"><option value="0" selected>Fechas exactas</option><option value="1">Comparar ±1 día</option><option value="2">Comparar ±2 días</option><option value="3">Comparar ±3 días</option></select></label>
             <label>Viajeros adultos<select name="adults"><option value="1">1 adulto</option><option value="2" selected>2 adultos</option><option value="3">3 adultos</option><option value="4">4 adultos</option></select></label>
             <button class="button button-dark travel-search-button" type="submit">Revisar tarifas en Despegar <span aria-hidden="true">↗</span></button>
             <p class="travel-search-status" role="status" aria-live="polite">Los campos no se envían; en la fuente externa vuelve a elegir ruta, fechas y viajeros.</p>
@@ -86,7 +85,7 @@
       </div>
       <div class="travel-connector" id="fuente-viajes">
         <div class="connector-heading"><div><p class="eyebrow">Punto de conexión</p><h3>Ficha piloto y API conectadas; tarifas vivas pendientes</h3></div><span class="connector-badge">API en Render</span></div>
-        <p>La ficha se carga desde <code>travel-pilot.json</code> y muestra observaciones con sus fuentes. La consulta usa una API en Render; con fechas flexibles compara ±1 a ±3 días alrededor de las fechas indicadas y consulta el hotel en la fecha más barata del vuelo. El histórico propio todavía no está implementado.</p>
+        <p>La ficha se carga desde <code>travel-pilot.json</code> y muestra observaciones con sus fuentes. La consulta usa una API en Render; cada búsqueda compara automáticamente ±3 días alrededor de las fechas indicadas y consulta el hotel en la fecha más barata del vuelo. El histórico propio todavía no está implementado.</p>
         <div class="connector-flow" aria-label="Flujo previsto de los datos de viajes">
           <div><span>01</span><strong>Esta página</strong><small>solicita vuelos u hoteles</small></div><b aria-hidden="true">→</b>
           <div><span>02</span><strong>Proveedor externo</strong><small>consulta manual para validar la tarifa</small></div><b aria-hidden="true">→</b>
