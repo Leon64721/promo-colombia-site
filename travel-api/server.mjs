@@ -205,7 +205,7 @@ async function searchTravel(criteria) {
   const tripTotal = bestFlightOffer && bestHotel && bestHotel.taxesIncluded && bestFlightOffer.currency === bestHotel.currency
     ? { amount: bestFlightOffer.price + bestHotel.price, currency: bestFlightOffer.currency, flightAmount: bestFlightOffer.price, hotelAmount: bestHotel.price, taxesIncluded: true }
     : null;
-  return { observedAt: new Date().toISOString(), criteria: { ...criteria, flight: { ...criteria.flight, departure: chosenDeparture, returnDate: chosenReturn } }, flight: bestFlight, hotel, datePrices, tripTotal, errors,
+  return { observedAt: new Date().toISOString(), criteria: { ...criteria, flight: { ...criteria.flight, departure: chosenDeparture, returnDate: chosenReturn }, hotel: { ...criteria.hotel, checkIn: chosenDeparture, checkOut: chosenReturn } }, flight: bestFlight, hotel, datePrices, tripTotal, errors,
     note: bestFlight && windowDays > 0 ? `Se compararon las fechas indicadas ±${windowDays} día(s) y se muestran las más baratas con la misma duración de viaje; el hotel se consultó en esas fechas. La disponibilidad y el precio final se confirman al reservar.`
       : tripTotal ? 'Total para el número de viajeros solicitado; la disponibilidad y el precio final se confirman al reservar.'
       : 'No se suma un total cuando faltan datos, no coincide la moneda o el proveedor no confirma el hotel con impuestos incluidos.' };
