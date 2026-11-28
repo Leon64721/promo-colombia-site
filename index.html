@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guías y herramientas para evaluar ofertas internacionales con entrega a Colombia, comparando la variante correcta y el costo total.">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Promo Colombia | ¿La oferta sí conviene?</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Promo Colombia, inicio"><span class="brand-mark">P</span><span>promo<span class="brand-light">colombia</span></span></a>
+    <nav aria-label="Navegación principal"><a href="#calculadora">Calculadora</a><a href="#guias">Guías</a><a href="privacidad.html">Privacidad</a></nav>
+  </header>
+  <main id="contenido">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> Compras internacionales, con contexto</p>
+        <h1>Una etiqueta de “oferta” no cuenta toda la historia.</h1>
+        <p class="hero-lede">Compara la misma versión del producto, revisa cuánto cuesta llevarla a Colombia y pon el descuento en contexto antes de comprar.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#calculadora">Evaluar una oferta <span aria-hidden="true">↗</span></a><a class="text-link" href="#guias">Leer las guías <span aria-hidden="true">↓</span></a></div>
+        <p class="microcopy">Sin precios inventados ni promesas de ahorro por VPN.</p>
+      </div>
+      <div class="hero-card" aria-label="Resumen de cómo evaluar una oferta">
+        <div class="card-topline"><span>La cuenta completa</span><span class="live-dot">●</span></div>
+        <div class="equation"><div><span class="eq-label">Precio del producto</span><strong>+</strong></div><div><span class="eq-label">Envío e importación</span><strong>=</strong></div><div class="total-chip"><span class="eq-label">Total estimado en COP</span><strong>Tu decisión</strong></div></div>
+        <div class="mini-chart" aria-hidden="true"><span style="height:48%"></span><span style="height:64%"></span><span style="height:57%"></span><span style="height:76%"></span><span style="height:52%"></span><span class="chart-now" style="height:35%"></span></div>
+        <p class="chart-note"><span class="chart-key"></span>Un precio solo tiene contexto cuando se compara con la misma variante y condiciones.</p>
+      </div>
+    </section>
+
+    <section class="notice wrap" aria-label="Estado del servicio"><span class="notice-icon">i</span><p><strong>Esta es una guía pública en piloto.</strong> Todavía no conectamos catálogos ni publicamos ofertas en vivo. La calculadora usa solo los datos que ingresas aquí, en tu navegador.</p></section>
+
+    <section class="calculator-section wrap" id="calculadora">
+      <div class="section-heading"><div><p class="eyebrow">Herramienta rápida</p><h2>¿El precio de hoy está por debajo de tu referencia?</h2></div><p>Usa el mismo producto, vendedor, estado y variante. El cálculo no consulta tiendas ni guarda los valores ingresados.</p></div>
+      <form id="deal-form" class="calculator" autocomplete="off">
+        <div class="calc-intro"><span class="calc-step">01</span><div><strong>Compara precio con precio</strong><p>Moneda igual para el precio actual y la referencia histórica.</p></div></div>
+        <label>Precio actual del producto <span class="field-hint">en la moneda de la tienda</span><input id="current-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 250" required></label>
+        <label>Referencia histórica comparable <span class="field-hint">misma variante y moneda</span><input id="reference-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 300" required></label>
+        <div class="calc-intro calc-separator"><span class="calc-step">02</span><div><strong>Estima el total entregado</strong><p>Convierte producto a COP y suma los cargos conocidos.</p></div></div>
+        <label>Cuántos COP por unidad de moneda <span class="field-hint">usa la tasa que te aplicaría el pago</span><input id="exchange-rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 4.000" required></label>
+        <label>Envío a Colombia (COP)<input id="shipping" type="number" min="0" step="1" inputmode="numeric" placeholder="0 si aún no lo conoces"></label>
+        <label>Impuestos/importación confirmados (COP)<span class="field-hint">déjalo en 0 si no tienes una cifra</span><input id="import-cost" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+        <div class="calc-actions"><button class="button button-dark" type="submit">Calcular comparación <span aria-hidden="true">→</span></button><p id="calc-result" class="calc-result" role="status" aria-live="polite">El resultado aparecerá aquí; no es una cotización de aduana ni una oferta verificada.</p></div>
+      </form>
+      <p class="disclaimer">Un costo que no conoces no es cero. Si falta envío, arancel o tasa de cambio, el total es parcial. Consulta el checkout y las fuentes oficiales antes de comprar.</p>
+    </section>
+
+    <section class="method wrap">
+      <div class="method-number">1 — 2 — 3</div><div><p class="eyebrow">Método antes que impulso</p><h2>La misma compra, en tres comprobaciones.</h2></div>
+      <div class="method-grid"><article><span>01</span><h3>Identifica</h3><p>Confirma modelo, referencia, tamaño, color, condición y vendedor. Dos fichas parecidas no siempre son el mismo producto.</p></article><article><span>02</span><h3>Compara</h3><p>Busca una observación anterior de esa misma variante. Un precio tachado o un porcentaje promocional no prueba que sea un mínimo histórico.</p></article><article><span>03</span><h3>Verifica destino</h3><p>Selecciona Colombia en la tienda y comprueba precio, envío, impuestos y disponibilidad en checkout. Guarda la fecha de esa cotización.</p></article></div>
+    </section>
+
+    <section class="guides-section wrap" id="guias">
+      <div class="section-heading"><div><p class="eyebrow">Biblioteca práctica</p><h2>Diez guías para comprar con los ojos abiertos.</h2></div><p>Consejos para comparar ofertas internacionales y entender qué cambia cuando el destino es Colombia.</p></div>
+      <div class="guide-grid">
+        <a class="guide-card" href="guias/precio-real.html"><span class="guide-index">01 / OFERTAS</span><h3>Cómo reconocer una oferta real</h3><p>Precio de referencia, mismo producto y una comparación que puedas repetir.</p><span class="arrow">↗</span></a>
+        <a class="guide-card" href="guias/misma-variante.html"><span class="guide-index">02 / PRODUCTO</span><h3>Compara la misma variante</h3><p>Modelo, tamaño, estado y vendedor pueden cambiar el precio de forma radical.</p><span class="arrow">↗</span></a>
+        <a class="guide-card" href="guias/costo-entregado.html"><span class="guide-index">03 / COLOMBIA</span><h3>Calcula el costo entregado</h3><p>Producto, envío y cargos: ordena las cifras antes de decidir.</p><span class="arrow">↗</span></a>
+        <a class="guide-card" href="guias/envios.html"><span class="guide-index">04 / ENVÍOS</span><h3>¿La tienda sí lo manda a Colombia?</h3><p>La disponibilidad depende del artículo, vendedor y dirección.</p><span class="arrow">↗</span></a>
+        <a class="guide-card" href="guias/vpn-y-mercados.html"><span class="guide-index">05 / MERCADOS</span><h3>VPN y precios regionales</h3><p>Qué puede cambiar al ver otra tienda y qué no demuestra un precio menor.</p><span class="arrow">↗</span></a>
+        <a class="guide-card" href="guias/aduanas.html"><span class="guide-index">06 / IMPORTACIÓN</span><h3>Lo básico de aduana</h3><p>Por qué el costo final puede incluir conceptos que no aparecen en el catálogo.</p><span class="arrow">↗</span></a>
+        <a class="guide-card" href="guias/historial.html"><span class="guide-index">07 / HISTORIAL</span><h3>Construye un historial útil</h3><p>Qué anotar para que la comparación sirva dentro de un mes.</p><span class="arrow">↗</span></a>
+        <a class="guide-card" href="guias/vendedor.html"><span class="guide-index">08 / VENDEDORES</span><h3>Revisa quién vende y despacha</h3><p>Una oferta solo es comparable si también lo son sus condiciones.</p><span class="arrow">↗</span></a>
+        <a class="guide-card" href="guias/moneda.html"><span class="guide-index">09 / MONEDA</span><h3>Moneda, tarjeta y conversión</h3><p>Evita mezclar tasas de momentos o fuentes diferentes.</p><span class="arrow">↗</span></a>
+        <a class="guide-card" href="guias/lista-final.html"><span class="guide-index">10 / CHECKLIST</span><h3>Lista antes de comprar</h3><p>Una revisión breve de precio, variante, envío y devolución.</p><span class="arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="closing wrap"><div><p class="eyebrow">Compra con contexto</p><h2>Que la promoción también funcione al llegar a Colombia.</h2></div><a class="button button-light" href="#calculadora">Probar la calculadora <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="site-footer wrap"><a class="brand brand-footer" href="index.html"><span class="brand-mark">P</span><span>promo<span class="brand-light">colombia</span></span></a><p>Guías independientes para evaluar precios. Sin ofertas en vivo todavía.</p><div class="footer-links"><a href="divulgacion.html">Divulgación de afiliados</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a></div><small>Las tiendas fijan sus precios y condiciones. Verifica siempre el total en el checkout.</small></footer>
+</body>
+</html>

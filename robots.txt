@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leon64721.github.io/promo-colombia-site/sitemap.xml
