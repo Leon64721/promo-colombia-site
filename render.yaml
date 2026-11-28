@@ -15,7 +15,11 @@ services:
       - key: ALLOWED_ORIGINS
         value: https://leon64721.github.io
       - key: DAILY_API_SEARCH_LIMIT
-        value: "48"
+        value: "120"
+      - key: CACHE_TTL_MINUTES
+        value: "60"
+      - key: WARMUP_TOKEN
+        sync: false
       - key: RATE_LIMIT_PER_MINUTE
         value: "8"
       - key: TRUST_PROXY

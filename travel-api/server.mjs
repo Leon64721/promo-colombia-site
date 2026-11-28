@@ -11,7 +11,8 @@ const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
 const cache = new Map();
 const rateBuckets = new Map();
 const dailyUsage = new Map();
-const CACHE_TTL_MS = 10 * 60 * 1000;
+const CACHE_TTL_MS = positiveInt(process.env.CACHE_TTL_MINUTES, 60) * 60_000;
+const WARMUP_TOKEN = process.env.WARMUP_TOKEN || '';
 
 function positiveInt(value, fallback) {
   const number = Number(value);
@@ -162,6 +163,16 @@ function shiftDate(value, days) {
 }
 
 async function searchTravel(criteria) {
+  const key = createHash('sha256').update(JSON.stringify(criteria)).digest('hex');
+  const cached = cache.get(key);
+  if (cached && cached.expiresAt > Date.now()) return { ...cached.value, cached: true };
+  const result = await searchTravelRemote(criteria);
+  cache.set(key, { value: result, expiresAt: Date.now() + CACHE_TTL_MS });
+  if (cache.size > 500) for (const [cacheKey, entry] of cache) if (entry.expiresAt <= Date.now()) cache.delete(cacheKey);
+  return result;
+}
+
+async function searchTravelRemote(criteria) {
   const { origin, destination, adults, windowDays } = criteria.flight;
   const stayNights = Math.round((new Date(`${criteria.flight.returnDate}T00:00:00Z`) - new Date(`${criteria.flight.departure}T00:00:00Z`)) / 86_400_000);
   const offsets = [];
@@ -211,6 +222,51 @@ async function searchTravel(criteria) {
       : 'No se suma un total cuando faltan datos, no coincide la moneda o el proveedor no confirma el hotel con impuestos incluidos.' };
 }
 
+function nextTripDates() {
+  const date = new Date();
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCDate(date.getUTCDate() + 14);
+  while (date.getUTCDay() !== 6) date.setUTCDate(date.getUTCDate() + 1);
+  const departure = date.toISOString().slice(0, 10);
+  const back = new Date(date); back.setUTCDate(back.getUTCDate() + 3);
+  return { departure, returnDate: back.toISOString().slice(0, 10) };
+}
+
+const DEFAULT_WARMUP_ROUTES = [
+  ['BOG', 'CTG', 'Cartagena'], ['BOG', 'MDE', 'Medellín'], ['BOG', 'ADZ', 'San Andrés'],
+  ['BOG', 'SMR', 'Santa Marta'], ['BOG', 'CLO', 'Cali'], ['MDE', 'CTG', 'Cartagena'],
+  ['BOG', 'MIA', 'Miami'], ['BOG', 'MAD', 'Madrid'], ['BOG', 'CUN', 'Cancún'],
+  ['BOG', 'PTY', 'Panamá'], ['BOG', 'PUJ', 'Punta Cana'], ['MDE', 'MIA', 'Miami'],
+];
+
+function warmupRoutes() {
+  const raw = process.env.WARMUP_ROUTES;
+  if (!raw) return DEFAULT_WARMUP_ROUTES;
+  const parsed = raw.split(';').map(item => item.split(',').map(v => v.trim())).filter(r => r.length === 3);
+  return parsed.length ? parsed : DEFAULT_WARMUP_ROUTES;
+}
+
+let warmupStatus = { at: null, running: false, results: [] };
+let lastWarmupStart = 0;
+
+async function runWarmup() {
+  const day = new Date().toISOString().slice(0, 10);
+  const results = [];
+  const dates = nextTripDates();  for (const [origin, destination, city] of warmupRoutes()) {
+    const route = `${origin}-${destination}`;
+    if (DAILY_API_SEARCH_LIMIT - (dailyUsage.get(day) || 0) < 8) { results.push({ route, skipped: 'cuota diaria agotada' }); continue; }
+    try {
+      const result = await searchTravel({
+        flight: { origin, destination, departure: dates.departure, returnDate: dates.returnDate, adults: 2, windowDays: 3 },
+        hotel: { destination: city, checkIn: dates.departure, checkOut: dates.returnDate, adults: 2, rooms: 1 },
+      });
+      results.push({ route, dates: [dates.departure, dates.returnDate], cheapestDate: result.criteria.flight.departure,
+        cheapestPrice: result.flight?.offers[0]?.price ?? null, currency: result.flight?.currency ?? 'COP', cached: Boolean(result.cached) });
+    } catch { results.push({ route, error: true }); }
+  }
+  return results;
+}
+
 async function readBody(request) {
   const chunks = [];
   let size = 0;
@@ -229,17 +285,25 @@ const server = createServer(async (request, response) => {
   if (request.method === 'OPTIONS') { send(response, 204, null, origin); return; }
   const path = new URL(request.url || '/', 'http://localhost').pathname;
   if (request.method === 'GET' && path === '/health') { send(response, 200, { ok: true, service: 'promo-colombia-travel-api', configured: Boolean(API_KEY) }, origin); return; }
+  if (request.method === 'GET' && path === '/internal/precargar') {
+    const url = new URL(request.url || '/', 'http://localhost');
+    if (!WARMUP_TOKEN || url.searchParams.get('token') !== WARMUP_TOKEN) { send(response, 403, { error: 'Token inválido.' }, origin); return; }
+    const now = Date.now();
+    if (now - lastWarmupStart < 55 * 60_000) { send(response, 200, { ok: true, cooldown: true, status: warmupStatus }, origin); return; }
+    lastWarmupStart = now;
+    warmupStatus = { at: new Date().toISOString(), running: true, results: [] };
+    runWarmup()
+      .then(results => { warmupStatus = { at: warmupStatus.at, running: false, results }; })
+      .catch(() => { warmupStatus = { at: warmupStatus.at, running: false, results: [{ error: true }] }; });
+    send(response, 200, { ok: true, started: true }, origin);
+    return;
+  }
   if (request.method !== 'POST' || path !== '/api/viajes/buscar') { send(response, 404, { error: 'Ruta no encontrada.' }, origin); return; }
   if (rateLimited(request)) { send(response, 429, { error: 'Límite de búsquedas por minuto alcanzado. Intenta más tarde.' }, origin); return; }
   if (!API_KEY) { send(response, 503, { error: 'El backend aún no tiene configurada la clave privada del proveedor.' }, origin); return; }
   try {
     const criteria = normalize(await readBody(request));
-    const key = createHash('sha256').update(JSON.stringify(criteria)).digest('hex');
-    const cached = cache.get(key);
-    if (cached && cached.expiresAt > Date.now()) { send(response, 200, { ...cached.value, cached: true }, origin); return; }
     const result = await searchTravel(criteria);
-    cache.set(key, { value: result, expiresAt: Date.now() + CACHE_TTL_MS });
-    if (cache.size > 500) for (const [cacheKey, entry] of cache) if (entry.expiresAt <= Date.now()) cache.delete(cacheKey);
     send(response, 200, result, origin);
   } catch (error) {
     const status = Number.isInteger(error?.statusCode) ? error.statusCode : 502;

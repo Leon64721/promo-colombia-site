@@ -1,0 +1,2 @@
+# Workflow desactivado: el pre-calentamiento se ejecuta con un Cron Job de Render
+# para no requerir secretos en GitHub. Ver travel-api/README.md.

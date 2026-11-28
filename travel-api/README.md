@@ -6,7 +6,7 @@ Servicio Node.js con contenedor Docker para la búsqueda de vuelos + hoteles. La
 
 Usa SerpApi para Google Flights y Google Hotels, con mercado `co`, idioma español y moneda COP. Una búsqueda combinada consume dos búsquedas del proveedor. Google Hotels expone precios de habitación para la estancia; si no devuelve un total con impuestos, el backend no suma el hotel al total combinado. El piloto limita hoteles a una habitación porque la API documentada no ofrece un parámetro de habitaciones.
 
-El plan gratuito publicado de SerpApi incluye 250 búsquedas al mes; el backend limita por defecto a ocho consultas al proveedor por día (hasta cuatro viajes combinados) y guarda resultados idénticos en caché durante diez minutos. Los contadores y la caché viven en memoria y se reinician al reiniciar o escalar el servicio; para un despliegue con varias instancias hay que sustituirlos por almacenamiento compartido y una cuota mensual persistente.
+El plan gratuito publicado de SerpApi incluye 250 búsquedas al mes; el backend limita por defecto a 120 consultas al proveedor por día y guarda resultados en caché durante 60 minutos (`CACHE_TTL_MINUTES`). Un pre-calentamiento horario (`GET /internal/precargar?token=WARMUP_TOKEN`, llamado por un Cron Job de Render) consulta por adelantado doce rutas populares desde Colombia para la fecha de viaje del próximo fin de semana, de modo que las consultas de usuarios se sirven desde la caché sin gastar cuota. Los contadores y la caché viven en memoria del servicio; el cron horario también evita que la instancia gratuita de Render se duerma. Para un despliegue con varias instancias hay que sustituirlos por almacenamiento compartido y una cuota mensual persistente.
 
 ## Ejecutar localmente
 
