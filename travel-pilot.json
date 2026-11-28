@@ -1,0 +1,33 @@
+{
+  "id": "bogota-cartagena-2027-01-29-31",
+  "origin": "Bogotá (BOG)",
+  "destination": "Cartagena (CTG)",
+  "departure": "2027-01-29",
+  "return": "2027-01-31",
+  "travelers": 2,
+  "rooms": 1,
+  "hotelGuests": 2,
+  "observedAt": "2026-11-28",
+  "flight": {
+    "provider": "Despegar · JetSMART",
+    "farePerPerson": 229409,
+    "currency": "COP",
+    "direct": true,
+    "sourceUrl": "https://www.despegar.com.co/vuelos/bog/ctg/vuelos-a-cartagena%2Bde%2Bindias-desde-bogota?airlines=JA&clickedPrice=COP_152584&currency=COP&priceDate=MjAyNi0wNy0wNlQxNzozNjowNi41ODk1ODkzMTBaW1VUQ10%3D&refererEvent=VR"
+  },
+  "hotel": {
+    "provider": "HelloAxel · referencia de hoteles en Cartagena",
+    "price": 77,
+    "currency": "USD",
+    "nights": 2,
+    "totalForStay": true,
+    "sourceUrl": "https://helloaxel.com/en/hotels/destinations/cartagena"
+  },
+  "exchangeRate": {
+    "value": 3498.46,
+    "currencyPair": "USD/COP",
+    "observedAt": "2026-11-28",
+    "sourceUrl": "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-Historic/mcec-87by/data_preview"
+  },
+  "availability": "unconfirmed"
+}

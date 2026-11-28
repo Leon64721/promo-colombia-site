@@ -1,43 +1,30 @@
 # Integración de vuelos y hoteles
 
-## Estado actual
+## Piloto visible en la web
 
-La sección pública vive en `index.html`, dentro de `#viajes`. Su navegación y estilos están en `styles.css`. Los formularios de vuelos y hoteles son una maqueta local: `app.js` evita el envío y explica que no existe una fuente. El sitio se publica con GitHub Pages, así que hoy solo sirve archivos estáticos: **no hay búsquedas reales, proveedor conectado, endpoint, historial persistente ni precios de viajes**.
+La sección `#viajes` carga `travel-pilot.json` desde `app.js` y calcula un total estimado para Bogotá–Cartagena, ida y vuelta del 29 al 31 de enero de 2027, dos viajeros y una habitación para dos adultos.
 
-La tarjeta “Punto de conexión” de la página muestra el flujo propuesto. El repositorio Flight Finder (`https://github.com/affromero/flight-finder`) es una aplicación independiente que se instala y ejecuta en su propio servidor; clonar sus archivos junto a este sitio no lo conecta automáticamente. Antes de usarlo como fuente hay que confirmar qué interfaz de lectura ofrece, cómo se autentica y si su despliegue permite el acceso que necesita esta web.
+- Vuelo: un listado de Despegar mostró JetSMART directo desde COP $229.409 por persona para esas fechas. Al abrir el resumen de la ruta, Despegar mostró otra oferta general (COP $341.064), sin confirmar ese importe para las mismas fechas. La ficha conserva el precio por fecha como referencia no confirmada y estima dos pasajeros multiplicándolo por dos: COP $458.818.
+- Hotel: HelloAxel publica una referencia de USD $77 por dos noches en hotel 3★ para esas fechas. Su página informa que los importes proceden de tarifas recientes y se refrescan al consultar habitaciones; la tarifa final debe revisarse en el sitio del vendedor.
+- Conversión: TRM USD/COP de 3.498,46 para el 28 de noviembre de 2026. La web convierte USD $77 a COP $269.381.
+- Total indicativo con el precio por fecha listado: COP $728.199. Como Despegar mostró cifras distintas entre la lista y el resumen de ruta, este total puede no corresponder a una tarifa comprable. No incluye equipaje opcional ni cargos no publicados y no constituye cotización de compra.
 
-## Punto de conexión previsto
+Las observaciones son una captura referenciada, no un feed en vivo ni un histórico. No se afirma que el resultado sea una promoción frente a su precio habitual. Las páginas de origen y la fecha de observación se muestran en el piloto.
 
-1. **Interfaz:** `index.html#viajes` muestra los módulos de vuelos y hoteles. Cuando exista un backend, `app.js` enviará los criterios de búsqueda y presentará las respuestas verificadas.
-2. **API propia:** crear un servicio backend con una ruta como `GET /api/viajes/buscar?tipo=vuelos&origen=BOG&destino=MAD&salida=2027-03-10`. Para hoteles, la solicitud incluiría destino, entrada, salida, huéspedes y habitaciones.
-3. **Adaptador de proveedor:** en el backend, agregar un adaptador por fuente autorizada (por ejemplo, `travel-api/src/providers/<proveedor>.js`). Ese adaptador traduce la respuesta del proveedor al formato común del sitio.
-4. **Historial:** guardar cada observación con proveedor, identificador de ruta/propiedad, fechas y condiciones, importe, moneda, cargos incluidos, URL de origen y `observed_at`. No comparar tarifas con diferente ocupación, equipaje, habitación o condiciones.
+## Alcance técnico actual
 
-Formato mínimo sugerido para una tarifa normalizada:
+`index.html` muestra formularios con criterios piloto y abre las páginas de origen. Los campos no se envían a proveedores ni modifican el enlace; la persona debe volver a indicar sus criterios en el sitio de reserva. `travel-pilot.json` es el feed estático que carga la ficha.
 
-```json
-{
-  "kind": "flight",
-  "provider": "nombre-de-la-fuente",
-  "item_id": "id-estable-del-proveedor",
-  "price": 0,
-  "currency": "COP",
-  "observed_at": "2026-01-01T12:00:00Z",
-  "source_url": "https://ejemplo.invalid/resultado",
-  "conditions": {}
-}
-```
+GitHub Pages solo sirve archivos estáticos. No hay backend, API de búsqueda, credenciales de producción, reserva, ni almacenamiento de observaciones. Flight Finder es una aplicación autoalojada independiente que necesita su propio servidor, autenticación y configuración; no basta con clonar el repositorio al lado del sitio.
 
-Los valores anteriores solo describen el esquema; no son una tarifa ni un proveedor configurado.
+## Conexión automática pendiente
 
-## Seguridad y decisiones pendientes
+1. Desplegar un backend en un servicio aparte y configurar el dominio para que la página pueda consultarlo.
+2. Elegir fuentes de vuelos y hoteles con acceso autorizado, revisar sus términos, API y límites. No se usarán VPN para evadir controles de acceso o términos.
+3. Crear una ruta como `GET /api/viajes/buscar`, con validación de fechas, ocupación, moneda y límites de consulta.
+4. Guardar claves solo como secretos del servidor, nunca en los archivos del sitio.
+5. Guardar cada observación con proveedor, ruta o propiedad, fechas, ocupación, tarifa y cargos incluidos, moneda, URL y hora de consulta. Comparar solo condiciones equivalentes.
 
-- Las claves se guardan como secretos del backend, nunca en `index.html`, `styles.css` o `app.js`.
-- GitHub Pages no ejecuta el endpoint. Habrá que desplegar un backend y configurar el dominio para que la web pueda llamarlo; el endpoint de esta nota es una propuesta, todavía no existe.
-- Vuelos y hoteles pueden requerir proveedores distintos, credenciales, permisos y condiciones de uso diferentes. Hay que elegir la fuente y revisar sus límites antes de implementar llamadas.
-- El historial se puede mostrar cuando empecemos a almacenar observaciones suficientes. Esta página no presenta ofertas ni inventa precios mientras tanto.
-- La selección de mercado debe seguir la ubicación y el destino reales que devuelva la fuente. No se usarán VPN para evadir controles de acceso o términos del proveedor.
+El backend de referencia ahora está preparado en `travel-api`. Usa SerpApi para Google Flights y Google Hotels, valida criterios, mantiene la clave del proveedor en el servidor, limita las consultas, cachea búsquedas durante diez minutos y solo entrega un total cuando el hotel incluye impuestos reportados. Sigue sin existir una clave de proveedor o una URL de backend desplegada.
 
-## Referencia del proyecto de viajes
-
-Flight Finder se describe como una aplicación autoalojada para seguir vuelos, hoteles y alquileres. Si se decide reutilizarlo, primero se comprobará si puede ser el servicio backend de esta web o si solo conviene reutilizar partes de su código. No se ha conectado ni desplegado en esta etapa.
+La plantilla `render.yaml` deja preparado Render en plan gratuito. Para activarlo, conecta este repositorio a Render, guarda `SERPAPI_API_KEY` como secreto del servicio y completa el deploy. Luego configura `travel-api-config.json` con la URL HTTPS que entrega Render y publica esa configuración en GitHub Pages. El sitio no debe publicarse con una URL local. La página todavía puede mostrar `travel-pilot.json` mientras no se configure el backend.

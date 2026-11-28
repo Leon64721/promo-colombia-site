@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: promo-colombia-travel-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./travel-api/Dockerfile
+    dockerContext: ./travel-api
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: SERPAPI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://leon64721.github.io
+      - key: DAILY_API_SEARCH_LIMIT
+        value: "8"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "5"
+      - key: TRUST_PROXY
+        value: "true"

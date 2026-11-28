@@ -36,6 +36,20 @@
 @media(max-width:800px){.connector-flow{grid-template-columns:1fr;gap:8px}.connector-flow>div,.connector-flow>div:nth-of-type(3),.connector-flow>div:nth-of-type(4){grid-column:1;grid-row:auto;min-height:0}.connector-flow>b,.connector-flow>b:nth-of-type(2),.connector-flow>b:nth-of-type(3){grid-column:1;grid-row:auto;transform:rotate(90deg);justify-self:center;line-height:1}}
 @media(max-width:560px){.site-header nav{gap:10px}.site-header nav a{font-size:10px}.site-header nav a:last-child{display:none}.travel-section{padding-bottom:70px}.travel-grid{grid-template-columns:1fr}.travel-card{padding:19px}.travel-connector{padding:18px}.connector-heading{align-items:flex-start;flex-direction:column}.connector-flow{grid-template-columns:1fr;gap:8px}.connector-flow>div,.connector-flow>div:nth-of-type(3),.connector-flow>div:nth-of-type(4){grid-column:1;grid-row:auto;min-height:0}.connector-flow>b,.connector-flow>b:nth-of-type(2),.connector-flow>b:nth-of-type(3){grid-column:1;grid-row:auto;transform:rotate(90deg);justify-self:center;line-height:1}}
 .promotions-panel{margin-top:15px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:24px}
+.travel-offer{margin-top:18px}
+.travel-offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.travel-offer-item{padding:17px;border:1px solid var(--line);border-radius:7px;background:#fbfcf9}
+.travel-offer-item .eyebrow{margin:0 0 8px;font-size:9px}
+.travel-offer-item h4{margin:0 0 7px;font-family:Manrope,sans-serif;font-size:19px;letter-spacing:-.4px}
+.travel-offer-item p:not(.eyebrow){margin:0 0 10px;font-size:11px;line-height:1.6;color:var(--muted)}
+.travel-source-link{font-size:11px;font-weight:700;color:var(--green);text-underline-offset:3px}
+.travel-total-box{margin-top:12px;padding:18px;border-radius:7px;background:#f0f4ed;border:1px solid #cad8cc}
+.travel-total-box>.eyebrow{display:block;margin:0 0 5px;font-size:9px}
+.travel-total-value{display:block;font-family:Manrope,sans-serif;font-size:30px;letter-spacing:-1px}
+.travel-total-box p{margin:6px 0 0;font-size:11px;line-height:1.6;color:var(--muted)}
+.travel-total-box .travel-total-note{padding-top:9px;border-top:1px solid #cad8cc}
+.live-search-row{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.live-search-row .travel-search-status{flex:1}
 .promotions-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .promotions-heading .eyebrow{margin-bottom:7px}
 .promotions-heading h3{font-family:Manrope,sans-serif;font-size:22px;letter-spacing:-.6px;margin:0}
@@ -55,6 +69,8 @@
 .selection-grid p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
 @media(max-width:800px){.selection-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.promotions-panel{padding:18px}.promotions-heading{align-items:flex-start;flex-direction:column}.promotions-empty{align-items:flex-start;padding:15px}.promotion-fields{gap:6px}}
+@media(max-width:560px){.travel-offer-grid{grid-template-columns:1fr}.travel-total-value{font-size:26px}}
+@media(max-width:560px){.live-search-row{align-items:stretch;flex-direction:column;gap:8px}.live-search-row .button{justify-content:center}}
 .travel-search-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
 .travel-search-form label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:700;color:var(--ink)}
 .travel-search-form input,.travel-search-form select{width:100%;min-width:0;border:1px solid #dce2db;border-radius:5px;background:#fbfcf9;padding:10px;font:inherit;font-size:11px;color:var(--ink)}
