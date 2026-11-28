@@ -145,6 +145,22 @@ function renderLiveResults(result) {
   addText(flightCard, 'p', 'eyebrow', 'VUELOS ACTUALES');
   addText(flightCard, 'p', '', result.flight?.priceLevel ? `Nivel de precio de Google: ${result.flight.priceLevel}. No equivale al historial propio.` : 'Sin evaluación histórica para esta ruta.');
   const flights = result.flight?.offers || [];
+  if (result.datePrices?.length > 1) {
+    const flexible = document.createElement('div');
+    flexible.className = 'travel-offer-grid';
+    addText(flexible, 'p', 'guide-index', 'FECHAS COMPARADAS · MÁS BARATO POR FECHA');
+    const table = document.createElement('ul');
+    table.className = 'date-price-list';
+    for (const entry of result.datePrices.slice(0, 7)) {
+      const item = document.createElement('li');
+      addText(item, 'span', '', `${entry.date}`);
+      addText(item, 'strong', '', formatMoney(entry.price, entry.currency));
+      table.append(item);
+    }
+    flexible.append(table);
+    fragment.append(flexible);
+  }
+
   if (!flights.length) addText(flightCard, 'p', '', 'La fuente no devolvió vuelos con precio para estos criterios.');
   for (const offer of flights.slice(0, 3)) {
     addText(flightCard, 'h4', '', formatMoney(offer.price, offer.currency));
@@ -205,7 +221,7 @@ if (liveButton) {
       const response = await fetch(`${travelApiBaseUrl}/api/viajes/buscar`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          flight: { origin: flightData.get('origin'), destination: flightData.get('destination'), departure: flightData.get('departure'), returnDate: flightData.get('return'), adults: flightAdults },
+          flight: { origin: flightData.get('origin'), destination: flightData.get('destination'), departure: flightData.get('departure'), returnDate: flightData.get('return'), adults: flightAdults, windowDays: Number(flightData.get('window') || 0) },
           hotel: { destination: hotelData.get('destination'), checkIn: hotelData.get('checkin'), checkOut: hotelData.get('checkout'), adults: hotelAdults, rooms: Number(hotelData.get('rooms')) },
         }),
       });

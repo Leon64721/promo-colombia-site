@@ -32,10 +32,12 @@ Configura un chequeo de salud `GET /health`, HTTPS y una única instancia al ini
 
 ```json
 {
-  "flight": { "origin": "BOG", "destination": "CTG", "departure": "2027-01-29", "returnDate": "2027-01-31", "adults": 2 },
+  "flight": { "origin": "BOG", "destination": "CTG", "departure": "2027-01-29", "returnDate": "2027-01-31", "adults": 2, "windowDays": 2 },
   "hotel": { "destination": "Cartagena", "checkIn": "2027-01-29", "checkOut": "2027-01-31", "adults": 2, "rooms": 1 }
 }
 ```
+
+`windowDays` (0–3, opcional) activa la búsqueda flexible: consulta cada fecha de salida ±N días con la misma duración de viaje, muestra el vuelo más barato por fecha y consulta el hotel en la fecha elegida. Cada fecha adicional consume una búsqueda del proveedor; ver `../INVESTIGACION-MOTORES.md`.
 
 El resultado incluye la hora de consulta, ofertas, enlaces a las fuentes, moneda, errores parciales y `tripTotal` solamente cuando hay un precio de vuelo y un total de hotel con impuestos reportados en la misma moneda. La búsqueda no reserva ni garantiza disponibilidad.
 

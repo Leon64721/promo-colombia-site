@@ -13,7 +13,7 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Promo Colombia, inicio"><span class="brand-mark">P</span><span>promo<span class="brand-light">colombia</span></span></a>
-    <nav aria-label="Navegación principal"><a href="#viajes">Viajes</a><a href="#calculadora">Calculadora</a><a href="#guias">Guías</a><a href="privacidad.html">Privacidad</a></nav>
+    <nav aria-label="Navegación principal"><a href="#viajes">Viajes</a><a href="#cruceros">Cruceros</a><a href="#calculadora">Calculadora</a><a href="#guias">Guías</a><a href="privacidad.html">Privacidad</a></nav>
   </header>
   <main id="contenido">
     <section class="hero wrap">
@@ -47,10 +47,11 @@
           <p>Revisa la ruta y las fechas piloto en Despegar; la tarifa del resultado puede cambiar antes de la compra.</p>
           <ul><li>Origen y destino</li><li>Fechas flexibles</li><li>Historial y alertas de precio</li></ul>
           <form class="travel-search-form" id="flight-search-form" autocomplete="off">
-            <label>Origen (código IATA)<input name="origin" type="text" value="BOG" maxlength="3" required></label>
-            <label>Destino (código IATA)<input name="destination" type="text" value="CTG" maxlength="3" required></label>
+            <label>Origen<input name="origin" type="text" value="BOG" maxlength="3" required list="airport-list"><datalist id="airport-list"><option value="BOG">Bogotá · El Dorado</option><option value="MDE">Medellín · José María Córdova</option><option value="CTG">Cartagena</option><option value="CLO">Cali</option><option value="SMR">Santa Marta</option><option value="BAQ">Barranquilla</option><option value="PEI">Pereira</option><option value="BGA">Bucaramanga</option><option value="CUC">Cúcuta</option><option value="LET">Leticia</option><option value="ADZ">San Andrés</option><option value="MIA">Miami</option><option value="NYC">Nueva York</option><option value="MEX">Ciudad de México</option><option value="MAD">Madrid</option><option value="PTY">Panamá</option><option value="CUN">Cancún</option><option value="PUJ">Punta Cana</option><option value="LIM">Lima</option><option value="GRU">São Paulo</option><option value="EZE">Buenos Aires</option></datalist></label>
+            <label>Destino<input name="destination" type="text" value="CTG" maxlength="3" required list="airport-list"></label>
             <label>Salida<input name="departure" type="date" value="2027-01-29" required></label>
             <label>Regreso<input name="return" type="date" value="2027-01-31" required></label>
+            <label>Fechas flexibles<select name="window"><option value="0" selected>Fechas exactas</option><option value="1">Comparar ±1 día</option><option value="2">Comparar ±2 días</option><option value="3">Comparar ±3 días</option></select></label>
             <label>Viajeros adultos<select name="adults"><option value="1">1 adulto</option><option value="2" selected>2 adultos</option><option value="3">3 adultos</option><option value="4">4 adultos</option></select></label>
             <button class="button button-dark travel-search-button" type="submit">Revisar tarifas en Despegar <span aria-hidden="true">↗</span></button>
             <p class="travel-search-status" role="status" aria-live="polite">Los campos no se envían; en la fuente externa vuelve a elegir ruta, fechas y viajeros.</p>
@@ -63,7 +64,7 @@
           <p>Abre la referencia de hoteles para revisar la estancia piloto, la habitación y las condiciones vigentes.</p>
           <ul><li>Destino y fechas</li><li>Huéspedes y habitaciones</li><li>Precio observado e historial</li></ul>
           <form class="travel-search-form" id="hotel-search-form" autocomplete="off">
-            <label>Destino<input name="destination" type="text" value="Cartagena" required></label>
+            <label>Destino<input name="destination" type="text" value="Cartagena" required list="city-list"><datalist id="city-list"><option value="Cartagena"></option><option value="Bogotá"></option><option value="Medellín"></option><option value="San Andrés"></option><option value="Cali"></option><option value="Santa Marta"></option><option value="Villavicencio"></option><option value="Guatapé"></option><option value="Salento"></option><option value="Villa de Leyva"></option><option value="San Gil"></option><option value="Coffee region"></option><option value="Cancún"></option><option value="Miami"></option><option value="Punta Cana"></option><option value="Ciudad de México"></option><option value="Cusco"></option><option value="Madrid"></option><option value="Panamá"></option></datalist></label>
             <label>Huéspedes<select name="guests"><option value="1">1 huésped</option><option value="2" selected>2 huéspedes</option><option value="3">3 huéspedes</option><option value="4">4 huéspedes</option></select></label>
             <label>Entrada<input name="checkin" type="date" value="2027-01-29" required></label>
             <label>Salida<input name="checkout" type="date" value="2027-01-31" required></label>
@@ -85,7 +86,7 @@
       </div>
       <div class="travel-connector" id="fuente-viajes">
         <div class="connector-heading"><div><p class="eyebrow">Punto de conexión</p><h3>Ficha piloto y API conectadas; tarifas vivas pendientes</h3></div><span class="connector-badge">API en Render</span></div>
-        <p>La ficha se carga desde <code>travel-pilot.json</code> y muestra observaciones con sus fuentes. La consulta usa una API en Render; el histórico propio todavía no está implementado.</p>
+        <p>La ficha se carga desde <code>travel-pilot.json</code> y muestra observaciones con sus fuentes. La consulta usa una API en Render; con fechas flexibles compara ±1 a ±3 días alrededor de las fechas indicadas y consulta el hotel en la fecha más barata del vuelo. El histórico propio todavía no está implementado.</p>
         <div class="connector-flow" aria-label="Flujo previsto de los datos de viajes">
           <div><span>01</span><strong>Esta página</strong><small>solicita vuelos u hoteles</small></div><b aria-hidden="true">→</b>
           <div><span>02</span><strong>Proveedor externo</strong><small>consulta manual para validar la tarifa</small></div><b aria-hidden="true">→</b>
@@ -95,6 +96,33 @@
         <div class="connector-note"><strong>Alcance del piloto:</strong> la API consulta Google Flights y Google Hotels mediante SerpApi cuando esté configurada su clave. El precio aéreo está publicado por persona; el total estima dos pasajeros multiplicándolo por dos. La referencia de hotel es para dos adultos y dos noches. Confirma ambos cargos y disponibilidad con cada vendedor; el total no incluye equipaje opcional, transporte ni gastos personales.</div>
         <a class="connector-doc-link" href="integracion-viajes.html">Ver el mapa de integración <span aria-hidden="true">↗</span></a>
       </div>
+    </section>
+
+    <section class="travel-section wrap" id="cruceros" aria-labelledby="cruises-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Cruceros</p><h2 id="cruises-title">Cruceros reservables desde Colombia.</h2></div>
+        <p>Atajos directos a los buscadores oficiales de las líneas que zarpan de Cartagena y puertos cercanos. Los precios y descuentos se confirman en cada sitio; esta sección no cotiza en vivo todavía.</p>
+      </div>
+      <div class="travel-grid">
+        <article class="travel-card">
+          <p class="guide-index">SALIDAS DESDE COLOMBIA</p>
+          <h3>Puertos y líneas oficiales</h3>
+          <p>Abre el buscador de cada línea filtrando el puerto de salida. Cada sitio confirma itinerarios, descuentos y tarifas finales.</p>
+          <ul class="cruise-links">
+            <li><a href="https://www.royalcaribbean.com/co/es" target="_blank" rel="noopener noreferrer">Royal Caribbean · salida Cartagena ↗</a></li>
+            <li><a href="https://www.msccruceros.com/" target="_blank" rel="noopener noreferrer">MSC Cruceros ↗</a></li>
+            <li><a href="https://www.carnival.com/" target="_blank" rel="noopener noreferrer">Carnival ↗</a></li>
+            <li><a href="https://www.norwegiancruise.com/" target="_blank" rel="noopener noreferrer">Norwegian Cruise Line ↗</a></li>
+          </ul>
+        </article>
+        <article class="travel-card">
+          <p class="guide-index">CÓMO ESCOGER</p>
+          <h3>Los descuentos de crucero, con contexto</h3>
+          <p>Un precio de cabina no cubre todo. Antes de reservar, suma los cargos que aparecen después.</p>
+          <ul><li>Impuestos y propinas por pasajero</li><li>Gratuidades y bebidas incluidas</li><li>Traslados desde Bogotá al puerto</li><li>Comparar la misma cabina y fecha entre líneas</li></ul>
+        </article>
+      </div>
+      <div class="connector-note"><strong>Estado:</strong> no existe todavía una API pública self-service para cotizar cruceros; las opciones requieren acuerdo comercial (Cruisebe, Cruisewatch, ODYSSEY) o afiliación. El piloto muestra accesos oficiales; la comparación automática queda documentada en <a href="INVESTIGACION-MOTORES.md">la nota de investigación</a>.</div>
     </section>
 
     <section class="calculator-section wrap" id="calculadora">

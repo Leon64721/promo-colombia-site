@@ -5,8 +5,8 @@ const PORT = Number(process.env.PORT || 8787);
 const API_KEY = process.env.SERPAPI_API_KEY || '';
 const ALLOWED_ORIGINS = new Set((process.env.ALLOWED_ORIGINS || 'http://127.0.0.1:8765,http://localhost:8765')
   .split(',').map(value => value.trim()).filter(Boolean));
-const DAILY_API_SEARCH_LIMIT = positiveInt(process.env.DAILY_API_SEARCH_LIMIT, 8);
-const RATE_LIMIT_PER_MINUTE = positiveInt(process.env.RATE_LIMIT_PER_MINUTE, 5);
+const DAILY_API_SEARCH_LIMIT = positiveInt(process.env.DAILY_API_SEARCH_LIMIT, 48);
+const RATE_LIMIT_PER_MINUTE = positiveInt(process.env.RATE_LIMIT_PER_MINUTE, 8);
 const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
 const cache = new Map();
 const rateBuckets = new Map();
@@ -83,6 +83,8 @@ function normalize(payload) {
   const today = new Date(); today.setUTCHours(0, 0, 0, 0);
   const latest = new Date(today); latest.setUTCDate(latest.getUTCDate() + 365);
   if (departure < today || returnDate <= departure || departure > latest || returnDate > latest) throw new Error('El viaje debe estar dentro de los próximos 365 días y el regreso debe ser posterior a la ida.');
+  const windowDays = positiveInt(flight.windowDays, 0);
+  if (windowDays > 3) throw new Error('La ventana de fechas flexibles admite como máximo ±3 días.');
   const adults = positiveInt(flight.adults, 0);
   const hotelAdults = positiveInt(hotel.adults, 0);
   const rooms = positiveInt(hotel.rooms, 0);
@@ -92,8 +94,8 @@ function normalize(payload) {
   if (!place || place.length > 80 || /[\u0000-\u001f]/.test(place)) throw new Error('Indica un destino de hotel válido.');
   const checkIn = validDate(hotel.checkIn, 'Entrada');
   const checkOut = validDate(hotel.checkOut, 'Salida');
-  if (checkIn.toISOString().slice(0, 10) !== flight.departure || checkOut.toISOString().slice(0, 10) !== flight.returnDate) throw new Error('Las fechas del hotel deben coincidir con el viaje.');
-  return { flight: { origin, destination, departure: flight.departure, returnDate: flight.returnDate, adults }, hotel: { destination: place, checkIn: hotel.checkIn, checkOut: hotel.checkOut, adults: hotelAdults, rooms } };
+  if (checkOut <= checkIn) throw new Error('La salida del hotel debe ser posterior a la entrada.');
+  return { flight: { origin, destination, departure: flight.departure, returnDate: flight.returnDate, adults, windowDays }, hotel: { destination: place, checkIn: hotel.checkIn, checkOut: hotel.checkOut, adults: hotelAdults, rooms } };
 }
 
 async function serpApiSearch(parameters) {
@@ -153,31 +155,59 @@ function hotelResults(data, criteria) {
   return { provider: 'Google Hotels vía SerpApi', offers: properties, currency: data.search_parameters?.currency || 'COP' };
 }
 
+function shiftDate(value, days) {
+  const date = new Date(`${value}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
 async function searchTravel(criteria) {
-  const flightParams = {
-    engine: 'google_flights', gl: 'co', hl: 'es-419', currency: 'COP', type: '1',
-    departure_id: criteria.flight.origin, arrival_id: criteria.flight.destination,
-    outbound_date: criteria.flight.departure, return_date: criteria.flight.returnDate,
-    adults: criteria.flight.adults, travel_class: '1', sort_by: '2',
-  };
-  const hotelParams = {
+  const { origin, destination, adults, windowDays } = criteria.flight;
+  const stayNights = Math.round((new Date(`${criteria.flight.returnDate}T00:00:00Z`) - new Date(`${criteria.flight.departure}T00:00:00Z`)) / 86_400_000);
+  const offsets = [];
+  for (let offset = -windowDays; offset <= windowDays; offset += 1) offsets.push(offset);
+  const today = new Date().toISOString().slice(0, 10);
+  const flightReplies = await Promise.allSettled(offsets.map(async (offset) => {
+    const departureDate = shiftDate(criteria.flight.departure, offset);
+    const returnDateValue = shiftDate(departureDate, stayNights);
+    if (departureDate < today) return { skip: true };
+    const reply = await serpApiSearch({
+      engine: 'google_flights', gl: 'co', hl: 'es-419', currency: 'COP', type: '1',
+      departure_id: origin, arrival_id: destination,
+      outbound_date: departureDate, return_date: returnDateValue,
+      adults, travel_class: '1', sort_by: '2',
+    });
+    return { date: departureDate, returnDate: returnDateValue, reply };
+  }));
+  const datePrices = [];
+  let bestFlight = null;
+  let bestFlightOffer = null;
+  for (const reply of flightReplies) {
+    if (reply.status !== 'fulfilled' || reply.value.skip) continue;
+    const result = flightResults(reply.value.reply, { origin, destination, departure: reply.value.date, returnDate: reply.value.returnDate, adults });
+    const cheapest = result.offers[0];
+    if (cheapest) datePrices.push({ date: reply.value.date, price: cheapest.price, currency: cheapest.currency });
+    if (cheapest && (!bestFlightOffer || cheapest.price < bestFlightOffer.price)) { bestFlightOffer = cheapest; bestFlight = { ...result, departureDate: reply.value.date, returnDate: reply.value.returnDate }; }
+  }
+  datePrices.sort((a, b) => a.price - b.price);
+  const chosenDeparture = bestFlight ? bestFlight.departureDate : criteria.flight.departure;
+  const chosenReturn = bestFlight ? bestFlight.returnDate : criteria.flight.returnDate;
+  const hotelReply = await Promise.allSettled([serpApiSearch({
     engine: 'google_hotels', gl: 'co', hl: 'es-419', currency: 'COP', geo_search: 'true', sort_by: '3',
-    q: `hoteles en ${criteria.hotel.destination}`, check_in_date: criteria.hotel.checkIn,
-    check_out_date: criteria.hotel.checkOut, adults: criteria.hotel.adults, children: '0',
-  };
-  const [flightReply, hotelReply] = await Promise.allSettled([serpApiSearch(flightParams), serpApiSearch(hotelParams)]);
-  const flight = flightReply.status === 'fulfilled' ? flightResults(flightReply.value, criteria.flight) : null;
-  const hotel = hotelReply.status === 'fulfilled' ? hotelResults(hotelReply.value, criteria.hotel) : null;
+    q: `hoteles en ${criteria.hotel.destination}`, check_in_date: chosenDeparture,
+    check_out_date: chosenReturn, adults: criteria.hotel.adults, children: '0',
+  })]);
+  const hotel = hotelReply[0].status === 'fulfilled' ? hotelResults(hotelReply[0].value, { ...criteria.hotel, checkIn: chosenDeparture, checkOut: chosenReturn }) : null;
   const errors = [];
-  if (flightReply.status === 'rejected') errors.push({ source: 'flight', message: 'No se pudieron consultar los vuelos ahora.' });
-  if (hotelReply.status === 'rejected') errors.push({ source: 'hotel', message: 'No se pudieron consultar los hoteles ahora.' });
-  const bestFlight = flight?.offers[0];
+  if (!bestFlight) errors.push({ source: 'flight', message: 'No se pudieron consultar los vuelos ahora.' });
+  if (hotelReply[0].status === 'rejected') errors.push({ source: 'hotel', message: 'No se pudieron consultar los hoteles ahora.' });
   const bestHotel = hotel?.offers[0];
-  const tripTotal = bestFlight && bestHotel && bestHotel.taxesIncluded && bestFlight.currency === bestHotel.currency
-    ? { amount: bestFlight.price + bestHotel.price, currency: bestFlight.currency, flightAmount: bestFlight.price, hotelAmount: bestHotel.price, taxesIncluded: true }
+  const tripTotal = bestFlightOffer && bestHotel && bestHotel.taxesIncluded && bestFlightOffer.currency === bestHotel.currency
+    ? { amount: bestFlightOffer.price + bestHotel.price, currency: bestFlightOffer.currency, flightAmount: bestFlightOffer.price, hotelAmount: bestHotel.price, taxesIncluded: true }
     : null;
-  return { observedAt: new Date().toISOString(), criteria, flight, hotel, tripTotal, errors,
-    note: tripTotal ? 'Total para el número de viajeros solicitado; la disponibilidad y el precio final se confirman al reservar.'
+  return { observedAt: new Date().toISOString(), criteria: { ...criteria, flight: { ...criteria.flight, departure: chosenDeparture, returnDate: chosenReturn } }, flight: bestFlight, hotel, datePrices, tripTotal, errors,
+    note: bestFlight && windowDays > 0 ? `Se compararon las fechas indicadas ±${windowDays} día(s) y se muestran las más baratas con la misma duración de viaje; el hotel se consultó en esas fechas. La disponibilidad y el precio final se confirman al reservar.`
+      : tripTotal ? 'Total para el número de viajeros solicitado; la disponibilidad y el precio final se confirman al reservar.'
       : 'No se suma un total cuando faltan datos, no coincide la moneda o el proveedor no confirma el hotel con impuestos incluidos.' };
 }
 
